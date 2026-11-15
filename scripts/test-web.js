@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const root=path.resolve(__dirname,"..");
+const source=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const bundled=fs.readFileSync(path.join(root,"www","index.html"),"utf8");
+assert.equal(bundled,source,"www/index.html must match index.html");
+assert.match(source,/<html\s+lang="ar"\s+dir="rtl">/i,"The app must remain Arabic RTL");
+const ids=new Set(Array.from(source.matchAll(/\bid="([^"]+)"/g),m=>m[1]));
+["logoUpload","bgUpload","template","fontFamily","saveStatus","paper","cardW","cardH","exportBtn","sheet"].forEach(id=>assert.ok(ids.has(id),"Missing UI element: "+id));
+const scripts=Array.from(source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)).filter(m=>!/\bsrc\s*=/i.test(m[1])&&m[2].trim());
+assert.equal(scripts.length,1,"Expected one inline application script");
+new vm.Script(scripts[0][2],{filename:"index.html:inline-script"});
+["localStorage.setItem","document.fonts.ready","html2canvas(card","logoData","background-image:linear-gradient","dimensions()"].forEach(token=>assert.ok(source.includes(token),"Missing feature: "+token));
+console.log("Web smoke test passed: RTL, editor, saved assets, PDF capture, JavaScript syntax, and www sync.");

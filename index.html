@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#91a4bd;--accent:#39c6a3;--text:#edf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--accent);color:#06251f;font-weight:700}button.secondary{background:#26364e;color:var(--text)}.top{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.top h1{font-size:22px;margin:0}.top p{color:var(--muted);margin:6px 0 0;font-size:13px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.panel h2{font-size:16px;margin:0 0 14px}.group{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input[type=text],input[type=number],select{width:100%;background:#0b1525;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px}input[type=color]{width:100%;height:36px;border:0;background:transparent}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:9px 0}.upload{display:block;border:1px dashed #54718f;border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:13px}.upload input{display:block;width:100%;margin-top:8px}.stage{display:grid;gap:14px;align-content:start}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{font-size:13px;color:var(--muted)}.preview-wrap{background:#dce4ed;border-radius:14px;padding:22px;overflow:auto;min-height:560px}.sheet{background:white;color:#111;margin:auto;padding:18px;display:grid;gap:10px;align-content:start;box-shadow:0 8px 28px #0003;width:fit-content;min-width:min(100%,650px)}.card{position:relative;overflow:hidden;border:1px solid #334155;border-radius:8px;color:#142033;background:linear-gradient(135deg,#fff,#e8f3f4);padding:10px;display:flex;flex-direction:column;justify-content:space-between;min-height:120px;background-size:cover;background-position:center}.card:before{content:"";position:absolute;inset:0;background:var(--overlay,transparent);pointer-events:none}.card>*{position:relative}.brand{font-size:10px;opacity:.75}.code{font-size:19px;font-weight:800;letter-spacing:1px}.meta{display:flex;justify-content:space-between;gap:6px;font-size:10px}.empty{color:#64748b;text-align:center;padding:80px 20px}.mapping{display:grid;gap:7px}.hint{font-size:11px;color:var(--muted);line-height:1.7}.hidden{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr}.top{padding:16px}.preview-wrap{padding:10px}.sheet{min-width:0!important;max-width:100%}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--accent);color:#06251f;font-weight:700}button.secondary{background:#26364e;color:var(--text)}.top{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.top h1{font-size:22px;margin:0}.top p{color:var(--muted);margin:6px 0 0;font-size:13px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.panel h2{font-size:16px;margin:0 0 14px}.group{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input[type=text],input[type=number],select{width:100%;background:#0b1525;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px}input[type=color]{width:100%;height:36px;border:0;background:transparent}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:9px 0}.upload{display:block;border:1px dashed #54718f;border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:13px}.upload input{display:block;width:100%;margin-top:8px}.stage{display:grid;gap:14px;align-content:start}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{font-size:13px;color:var(--muted)}.preview-wrap{background:#dce4ed;border-radius:14px;padding:22px;overflow:auto;min-height:560px}.sheet{background:white;color:#111;margin:auto;padding:18px;display:grid;gap:10px;align-content:start;box-shadow:0 8px 28px #0003;width:fit-content;min-width:min(100%,650px)}.card{position:relative;overflow:hidden;border:1px solid #334155;border-radius:8px;color:#142033;background:linear-gradient(135deg,#fff,#e8f3f4);padding:10px;display:flex;flex-direction:column;justify-content:space-between;min-height:120px;background-size:cover;background-position:center}.card:before{content:"";position:absolute;inset:0;background:var(--overlay,transparent);pointer-events:none}.card>*{position:relative}.brand{font-size:10px;opacity:.75}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}.logo{display:block;max-width:30%;max-height:40px;object-fit:contain}.code{font-size:19px;font-weight:800;letter-spacing:1px}.meta{display:flex;justify-content:space-between;gap:6px;font-size:10px}.empty{color:#64748b;text-align:center;padding:80px 20px}.mapping{display:grid;gap:7px}.hint{font-size:11px;color:var(--muted);line-height:1.7}.save-status{color:#8bdcc8}.warning{color:#ffc979}.hidden{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr}.top{padding:16px}.preview-wrap{padding:10px}}
 </style></head>
 <body>
 <header class="top"><div><h1>⚡ مطبعة كروت الشبكة</h1><p>استيراد البيانات · تصميم الكرت · معاينة مباشرة · تصدير PDF</p></div><button id="exportBtn">تصدير PDF</button></header>
@@ -19,10 +19,11 @@
 <div class="hint" id="fileStatus">يدعم ملفات XLSX وXLS وCSV. تتم المعالجة داخل المتصفح.</div>
 <div class="group"><h2>ربط الأعمدة</h2><div id="mapping" class="mapping"><span class="hint">استورد ملفاً لعرض الأعمدة هنا.</span></div></div>
 <div class="group"><h2>محتوى الكرت</h2>
-<div class="field"><label>عنوان الشبكة</label><input id="brand" type="text" value="ALBARQ NET"></div>
+<div class="field"><label>عنوان الشبكة</label><input id="brand" type="text" value="ALBARQ NET"></div><div class="field"><label>قالب جاهز</label><select id="template"><option value="custom">مخصص</option><option value="classic">كلاسيكي</option><option value="night">ليلي</option><option value="emerald">زمردي</option><option value="sand">رملي</option></select></div>
 <label class="check"><input id="showUser" type="checkbox" checked> إظهار اسم المستخدم</label><label class="check"><input id="showPass" type="checkbox" checked> إظهار كلمة المرور</label><label class="check"><input id="showPrice" type="checkbox" checked> إظهار السعر</label><label class="check"><input id="showExpiry" type="checkbox"> إظهار الصلاحية</label>
 </div>
 <div class="group"><h2>الخلفية والألوان</h2>
+<label class="upload">إضافة شعار للكرت<input id="logoUpload" type="file" accept="image/*"></label>
 <label class="upload">صورة خلفية للكرت<input id="bgUpload" type="file" accept="image/*"></label>
 <div class="row"><div class="field"><label>لون النص</label><input id="textColor" type="color" value="#142033"></div><div class="field"><label>لون الإطار</label><input id="borderColor" type="color" value="#334155"></div></div>
 <div class="row"><div class="field"><label>لون الخلفية</label><input id="cardColor" type="color" value="#e8f3f4"></div><div class="field"><label>شفافية طبقة الخلفية</label><input id="overlay" type="number" min="0" max="90" value="0"></div></div>
@@ -31,16 +32,17 @@
 <div class="field"><label>حجم الورق</label><select id="paper"><option value="a4">A4</option><option value="letter">Letter</option></select></div>
 <div class="row"><div class="field"><label>عرض الكرت (مم)</label><input id="cardW" type="number" min="30" max="100" value="85"></div><div class="field"><label>ارتفاع الكرت (مم)</label><input id="cardH" type="number" min="25" max="100" value="52"></div></div>
 <div class="row"><div class="field"><label>عدد الأعمدة</label><input id="cols" type="number" min="1" max="5" value="2"></div><div class="field"><label>المسافة (مم)</label><input id="gap" type="number" min="0" max="20" value="4"></div></div>
-<div class="row"><div class="field"><label>حجم الخط</label><input id="fontSize" type="number" min="8" max="24" value="12"></div><div class="field"><label>استدارة الزوايا</label><input id="radius" type="number" min="0" max="20" value="3"></div></div>
+<div class="field"><label>نوع الخط</label><select id="fontFamily"><option value="tahoma">Tahoma</option><option value="arial">Arial</option><option value="naskh">Noto Naskh Arabic</option><option value="sans">Noto Sans Arabic</option></select></div><div class="row"><div class="field"><label>حجم الخط</label><input id="fontSize" type="number" min="8" max="24" value="12"></div><div class="field"><label>استدارة الزوايا</label><input id="radius" type="number" min="0" max="20" value="3"></div></div>
 </div>
+<div class="group"><div class="hint save-status" id="saveStatus" aria-live="polite">تُحفظ إعدادات التصميم والشعار والخلفية تلقائياً على هذا الجهاز.</div></div>
 </aside>
 <section class="stage">
 <div class="toolbar"><div class="stats" id="stats">لم يتم استيراد بيانات بعد</div><div><button class="secondary" id="sampleBtn">تحميل بيانات تجريبية</button> <button id="printBtn">طباعة المتصفح</button></div></div>
 <div class="preview-wrap"><div id="sheet" class="sheet"><div class="empty">استورد ملف الكروت أو حمّل البيانات التجريبية لبدء المعاينة.</div></div></div>
-<div class="hint">المعاينة تعرض أول صفحة. ملف PDF سيحتوي جميع الكروت موزعة تلقائياً على صفحات متعددة وفق إعدادات الورق.</div>
+<div class="hint">المعاينة تعرض صفحة كاملة بمقاس الورق والهوامش نفسها المستخدمة في PDF. ملف PDF سيحتوي جميع الكروت موزعة تلقائياً على صفحات متعددة.</div>
 </section></main>
 <script>
-const $=id=>document.getElementById(id);let rows=[],headers=[],bgData=null,fields={user:null,pass:null,price:null,expiry:null};
+const $=id=>document.getElementById(id);let rows=[],headers=[],bgData=null,logoData=null,pendingFields=null,fields={user:null,pass:null,price:null,expiry:null};
 const defaults={user:["username","user","اسم المستخدم","المستخدم","login"],pass:["password","pass","كلمة المرور","الرقم السري"],price:["price","السعر","ثمن"],expiry:["expiry","validity","الصلاحية","المدة"]};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function detect(){for(const k in defaults){fields[k]=headers.find(h=>defaults[k].includes(String(h).toLowerCase()))||headers.find(h=>defaults[k].some(x=>String(h).toLowerCase().includes(x)))||headers[0]||null}}
@@ -52,7 +54,7 @@ function render(){let s=settings();$("stats").textContent=rows.length+' كرت �
 $("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=await f.arrayBuffer(),wb=XLSX.read(data,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:""});headers=Object.keys(rows[0]||{});detect();renderMapping();$("fileStatus").textContent=f.name+' · '+rows.length+' سجل';render()}catch(err){alert("تعذر قراءة الملف: "+err.message)}};
 $("bgUpload").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{bgData=r.result;render()};r.readAsDataURL(f)};
 $("sampleBtn").onclick=()=>{rows=[{username:"A10452",password:"8392",price:"500",expiry:"30 يوم"},{username:"A10453",password:"2715",price:"500",expiry:"30 يوم"},{username:"A10454",password:"6108",price:"1000",expiry:"60 يوم"},{username:"A10455",password:"9451",price:"500",expiry:"30 يوم"},{username:"A10456",password:"3027",price:"500",expiry:"30 يوم"},{username:"A10457",password:"7741",price:"1000",expiry:"60 يوم"}];headers=Object.keys(rows[0]);detect();renderMapping();$("fileStatus").textContent="بيانات تجريبية · 6 سجلات";render()};
-document.querySelectorAll("input,select").forEach(el=>{if(!["fileInput","bgUpload"].includes(el.id))el.addEventListener("input",render);});
+document.querySelectorAll("input,select").forEach(el=>{if(["fileInput","bgUpload","logoUpload"].includes(el.id))return;const evt=el.type==="checkbox"||el.tagName==="SELECT"?"change":"input";el.addEventListener(evt,()=>{if(el.id!=="template")$("template").value="custom";persistDesign();render();});});
 function dimensions(){return $("paper").value==="a4"?[210,297]:[215.9,279.4]}
 async function exportPDF(){
  if(!rows.length){alert("استورد ملفاً أولاً");return}
@@ -78,4 +80,107 @@ async function exportPDF(){
  finally{if(host)host.remove();btn.disabled=false;btn.textContent=oldLabel}
 }
 $("exportBtn").onclick=exportPDF;$("printBtn").onclick=()=>window.print();
+
+const DESIGN_KEY="albarq-card-printer-design-v2";
+const fontStacks={tahoma:"Tahoma, Arial, sans-serif",arial:"Arial, Tahoma, sans-serif",naskh:'"Noto Naskh Arabic", Tahoma, serif',sans:'"Noto Sans Arabic", Tahoma, sans-serif'};
+const templates={
+ classic:{textColor:"#142033",borderColor:"#b99b55",cardColor:"#fffaf0",overlay:0,fontSize:12,radius:3,fontFamily:"tahoma"},
+ night:{textColor:"#f8fafc",borderColor:"#38bdf8",cardColor:"#172554",overlay:0,fontSize:12,radius:6,fontFamily:"sans"},
+ emerald:{textColor:"#064e3b",borderColor:"#10b981",cardColor:"#ecfdf5",overlay:0,fontSize:13,radius:5,fontFamily:"naskh"},
+ sand:{textColor:"#7c2d12",borderColor:"#c2410c",cardColor:"#fff7ed",overlay:0,fontSize:12,radius:2,fontFamily:"arial"}
+};
+function settings(){
+ const number=(id,fallback)=>Number($(id).value)||fallback;
+ return {w:Math.max(30,Math.min(100,number("cardW",85))),h:Math.max(25,Math.min(100,number("cardH",52))),cols:Math.max(1,Math.min(5,number("cols",2))),gap:Math.max(0,Math.min(20,Number($("gap").value)||0)),font:Math.max(8,Math.min(24,number("fontSize",12))),radius:Math.max(0,Math.min(20,Number($("radius").value)||0))};
+}
+function dimensions(){return $("paper").value==="a4"?[210,297]:[215.9,279.4]}
+function detect(){
+ for(const key in defaults)fields[key]=headers.find(h=>defaults[key].includes(String(h).toLowerCase()))||headers.find(h=>defaults[key].some(term=>String(h).toLowerCase().includes(term)))||headers[0]||null;
+ if(pendingFields){for(const key in fields)if(pendingFields[key]&&headers.includes(pendingFields[key]))fields[key]=pendingFields[key];pendingFields=null;}
+}
+function renderMapping(){
+ $("mapping").innerHTML=Object.keys(fields).map(key=>'<div class="field"><label>'+({user:"عمود اسم المستخدم",pass:"عمود كلمة المرور",price:"عمود السعر",expiry:"عمود الصلاحية"}[key])+'</label><select data-map="'+key+'"><option value="">— بدون —</option>'+headers.map(h=>'<option '+(fields[key]===h?"selected":"")+' value="'+esc(h)+'">'+esc(h)+'</option>').join("")+'</select></div>').join("");
+ document.querySelectorAll("[data-map]").forEach(el=>el.onchange=()=>{fields[el.dataset.map]=el.value||null;persistDesign();render();});
+}
+function cardHTML(record){
+ const s=settings(),font=fontStacks[$("fontFamily").value]||fontStacks.tahoma;
+ const opacity=Math.max(0,Math.min(90,Number($("overlay").value)||0))/100;
+ const background=bgData?'background-image:linear-gradient(rgba(255,255,255,'+opacity+'),rgba(255,255,255,'+opacity+')),url("'+bgData+'");':"";
+ const logo=logoData?'<img class="logo" src="'+logoData+'" alt="شعار الشبكة">':"";
+ const style="width:"+(s.w*3.2)+"px;height:"+(s.h*3.2)+"px;font-size:"+s.font+"px;font-family:"+font+";border-color:"+$("borderColor").value+";border-radius:"+s.radius+"px;color:"+$("textColor").value+";background-color:"+$("cardColor").value+";"+background;
+ return '<article class="card" style="'+style+'"><div class="card-head"><div class="brand">'+esc($("brand").value)+'</div>'+logo+'</div><div>'+( $("showUser").checked?'<div class="code">'+esc(val(record,"user"))+'</div>':"" )+( $("showPass").checked?'<div>كلمة المرور: <b>'+esc(val(record,"pass"))+'</b></div>':"" )+'</div><div class="meta">'+( $("showPrice").checked?'<span>السعر: '+esc(val(record,"price"))+'</span>':"" )+( $("showExpiry").checked?'<span>الصلاحية: '+esc(val(record,"expiry"))+'</span>':"" )+'</div></article>';
+}
+function render(){
+ const s=settings(),[pw,ph]=dimensions(),margin=8,scale=3.2;
+ const rowsPerPage=Math.max(1,Math.floor((ph-2*margin+s.gap)/(s.h+s.gap))),perPage=s.cols*rowsPerPage;
+ const widthFits=s.cols*s.w+(s.cols-1)*s.gap<=pw-2*margin,heightFits=s.h<=ph-2*margin;
+ $("stats").textContent=rows.length?rows.length+" كرت · "+Math.ceil(rows.length/perPage)+" صفحة · معاينة الصفحة الأولى":"لم يتم استيراد بيانات بعد";
+ if(!widthFits||!heightFits){$("stats").textContent+=" · تنبيه: أبعاد الكرت تتجاوز مساحة الورقة";$("stats").classList.add("warning");}else $("stats").classList.remove("warning");
+ const sheet=$("sheet");sheet.style.width=(pw*scale)+"px";sheet.style.height=(ph*scale)+"px";sheet.style.padding=(margin*scale)+"px";sheet.style.gap=(s.gap*scale)+"px";sheet.style.gridTemplateColumns="repeat("+s.cols+", "+(s.w*scale)+"px)";sheet.style.gridAutoRows=(s.h*scale)+"px";
+ if(!rows.length){sheet.innerHTML='<div class="empty">استورد ملف الكروت أو حمّل البيانات التجريبية لبدء المعاينة.</div>';return;}
+ sheet.innerHTML=rows.slice(0,perPage).map(cardHTML).join("");
+}
+function persistDesign(){
+ const controls={};["brand","template","showUser","showPass","showPrice","showExpiry","textColor","borderColor","cardColor","overlay","fontFamily","fontSize","radius","paper","cardW","cardH","cols","gap"].forEach(id=>{const el=$(id);controls[id]=el.type==="checkbox"?el.checked:el.value;});
+ try{localStorage.setItem(DESIGN_KEY,JSON.stringify({version:2,controls,background:bgData,logo:logoData,fields}));$("saveStatus").textContent="تم حفظ إعدادات التصميم والشعار والخلفية على هذا الجهاز.";$("saveStatus").classList.remove("warning");}
+ catch(error){$("saveStatus").textContent="تعذر حفظ الإعدادات كاملة؛ قد تكون مساحة التخزين المحلية ممتلئة.";$("saveStatus").classList.add("warning");}
+}
+function restoreDesign(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(DESIGN_KEY)||"null");if(!saved)return;
+  Object.entries(saved.controls||{}).forEach(([id,value])=>{const el=$(id);if(!el)return;if(el.type==="checkbox")el.checked=!!value;else el.value=value;});
+  bgData=typeof saved.background==="string"&&saved.background.startsWith("data:image/")?saved.background:null;
+  logoData=typeof saved.logo==="string"&&saved.logo.startsWith("data:image/")?saved.logo:null;
+  pendingFields=saved.fields||null;$("saveStatus").textContent="تم استرجاع آخر إعدادات التصميم المحفوظة على هذا الجهاز.";
+ }catch(error){$("saveStatus").textContent="تعذر قراءة الإعدادات المحفوظة؛ ستبدأ بإعدادات افتراضية.";$("saveStatus").classList.add("warning");}
+}
+function applyTemplate(name){const preset=templates[name];if(!preset)return;Object.entries(preset).forEach(([id,value])=>$(id).value=String(value));persistDesign();render();}
+function readFileAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("تعذرت قراءة ملف الصورة"));reader.readAsDataURL(file);});}
+function loadImage(source){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("صيغة الصورة غير مدعومة"));image.src=source;});}
+async function imageToDataURL(file,keepAlpha){
+ if(file.size>20*1024*1024)throw new Error("حجم الصورة أكبر من 20 ميجابايت");
+ const image=await loadImage(await readFileAsDataURL(file)),maxEdge=keepAlpha?700:1600,ratio=Math.min(1,maxEdge/Math.max(image.naturalWidth,image.naturalHeight));
+ const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+ const context=canvas.getContext("2d");if(!context)throw new Error("تعذر تجهيز الصورة");
+ if(!keepAlpha){context.fillStyle="#fff";context.fillRect(0,0,canvas.width,canvas.height);}
+ context.drawImage(image,0,0,canvas.width,canvas.height);
+ const result=keepAlpha?canvas.toDataURL("image/png"):canvas.toDataURL("image/jpeg",0.88);canvas.width=1;canvas.height=1;return result;
+}
+function waitForImage(image){if(image.complete&&image.naturalWidth>0)return Promise.resolve();if(typeof image.decode==="function")return image.decode();return new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("تعذر تحميل صورة داخل الكرت"));});}
+async function waitForCardAssets(card){
+ if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ await Promise.all(Array.from(card.querySelectorAll("img")).map(waitForImage));
+ if(bgData){const background=new Image();background.src=bgData;await waitForImage(background);}
+ await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+}
+$("bgUpload").onchange=async event=>{const file=event.target.files[0];if(!file)return;try{bgData=await imageToDataURL(file,false);persistDesign();render();}catch(error){alert("تعذر تحميل الخلفية: "+error.message);}event.target.value="";};
+$("logoUpload").onchange=async event=>{const file=event.target.files[0];if(!file)return;try{logoData=await imageToDataURL(file,true);persistDesign();render();}catch(error){alert("تعذر تحميل الشعار: "+error.message);}event.target.value="";};
+$("template").onchange=()=>applyTemplate($("template").value);
+async function exportPDF(){
+ if(!rows.length){alert("استورد ملفاً أولاً");return;}
+ if(!window.jspdf||!window.html2canvas){alert("تعذر تحميل مكتبات PDF أو المعاينة. تحقق من الاتصال بالإنترنت.");return;}
+ const btn=$("exportBtn"),oldLabel=btn.textContent;btn.disabled=true;btn.textContent="جارٍ تجهيز PDF...";let host=null;
+ try{
+  const {jsPDF}=window.jspdf,s=settings(),[pw,ph]=dimensions(),margin=8;
+  const rowsPerPage=Math.max(1,Math.floor((ph-2*margin+s.gap)/(s.h+s.gap))),perPage=s.cols*rowsPerPage;
+  if(s.cols*s.w+(s.cols-1)*s.gap>pw-2*margin)throw new Error("عرض الكروت مع المسافات يتجاوز عرض الورقة. قلّل عدد الأعمدة أو عرض الكرت.");
+  if(s.h>ph-2*margin)throw new Error("ارتفاع الكرت يتجاوز المساحة القابلة للطباعة في الورقة.");
+  host=document.createElement("div");host.style.cssText="position:fixed;left:-12000px;top:0;z-index:-1;width:"+(s.w*3.2+8)+"px;direction:rtl;";document.body.appendChild(host);
+  const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:$("paper").value,compress:true,putOnlyUsedFonts:true});
+  pdf.setProperties({title:"مطبعة كروت الشبكة",subject:"بطاقات دخول الشبكة"});
+  for(let i=0;i<rows.length;i++){
+   if(i>0&&i%perPage===0)pdf.addPage();
+   host.innerHTML=cardHTML(rows[i]);const card=host.firstElementChild;await waitForCardAssets(card);
+   const canvas=await html2canvas(card,{scale:2.5,backgroundColor:null,useCORS:true,allowTaint:false,logging:false,imageTimeout:20000});
+   const pos=i%perPage,col=pos%s.cols,row=Math.floor(pos/s.cols);
+   pdf.addImage(canvas.toDataURL("image/png"),"PNG",margin+col*(s.w+s.gap),margin+row*(s.h+s.gap),s.w,s.h,undefined,"FAST");
+   canvas.width=1;canvas.height=1;btn.textContent="تجهيز PDF: "+(i+1)+" / "+rows.length;
+  }
+  pdf.save("network-cards.pdf");
+ }catch(error){console.error(error);alert("تعذر إنشاء PDF: "+error.message);}
+ finally{if(host)host.remove();btn.disabled=false;btn.textContent=oldLabel;}
+}
+restoreDesign();
+render();
+
 </script></body></html>

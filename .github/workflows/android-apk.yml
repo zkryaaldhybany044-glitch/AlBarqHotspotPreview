@@ -35,6 +35,7 @@ jobs:
       - name: Create Android project and sync web app
         run: |
           npm run copy:web
+          npm run test:web
           npx cap add android
           npx cap sync android
       - name: Build debug APK
