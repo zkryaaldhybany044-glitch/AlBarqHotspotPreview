@@ -105,7 +105,7 @@ function renderMapping(){
 function cardHTML(record){
  const s=settings(),font=fontStacks[$("fontFamily").value]||fontStacks.tahoma;
  const opacity=Math.max(0,Math.min(90,Number($("overlay").value)||0))/100;
- const background=bgData?'background-image:linear-gradient(rgba(255,255,255,'+opacity+'),rgba(255,255,255,'+opacity+')),url("'+bgData+'");':"";
+ const background=bgData?'background-image:linear-gradient(rgba(255,255,255,'+opacity+'),rgba(255,255,255,'+opacity+')),url("'+bgData+'");':"background-image:none;";
  const logo=logoData?'<img class="logo" src="'+logoData+'" alt="شعار الشبكة">':"";
  const style="width:"+(s.w*3.2)+"px;height:"+(s.h*3.2)+"px;font-size:"+s.font+"px;font-family:"+font+";border-color:"+$("borderColor").value+";border-radius:"+s.radius+"px;color:"+$("textColor").value+";background-color:"+$("cardColor").value+";"+background;
  return '<article class="card" style="'+style+'"><div class="card-head"><div class="brand">'+esc($("brand").value)+'</div>'+logo+'</div><div>'+( $("showUser").checked?'<div class="code">'+esc(val(record,"user"))+'</div>':"" )+( $("showPass").checked?'<div>كلمة المرور: <b>'+esc(val(record,"pass"))+'</b></div>':"" )+'</div><div class="meta">'+( $("showPrice").checked?'<span>السعر: '+esc(val(record,"price"))+'</span>':"" )+( $("showExpiry").checked?'<span>الصلاحية: '+esc(val(record,"expiry"))+'</span>':"" )+'</div></article>';
