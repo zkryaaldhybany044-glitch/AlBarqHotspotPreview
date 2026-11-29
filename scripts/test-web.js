@@ -13,8 +13,30 @@ const ids=new Set(Array.from(source.matchAll(/\bid="([^"]+)"/g),m=>m[1]));
 const scripts=Array.from(source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)).filter(m=>!/\bsrc\s*=/i.test(m[1])&&m[2].trim());
 assert.equal(scripts.length,1,"Expected one inline application script");
 new vm.Script(scripts[0][2],{filename:"index.html:inline-script"});
-assert.match(source,/Noto\+Naskh\+Arabic/,"Noto Naskh Arabic web font must be available");
-assert.match(source,/Noto\+Sans\+Arabic/,"Noto Sans Arabic web font must be available");
+const requiredAssets=[
+"assets/vendor/xlsx.full.min.js",
+"assets/vendor/jspdf.umd.min.js",
+"assets/vendor/html2canvas.min.js",
+"assets/vendor/LICENSE-SheetJS.txt",
+"assets/vendor/LICENSE-jsPDF.txt",
+"assets/vendor/LICENSE-html2canvas.txt",
+"assets/fonts/NotoSansArabic[wdth,wght].ttf",
+"assets/fonts/NotoNaskhArabic[wght].ttf",
+"assets/fonts/OFL.txt"
+];
+for(const asset of requiredAssets){
+ const sourcePath=path.join(root,asset);
+ const copiedPath=path.join(root,"www",asset);
+ assert.ok(fs.existsSync(sourcePath),"Missing bundled asset: "+asset);
+ assert.ok(fs.existsSync(copiedPath),"copy:web did not copy asset into www/: "+asset);
+ assert.deepEqual(fs.readFileSync(copiedPath),fs.readFileSync(sourcePath),"www asset differs from source: "+asset);
+}
+for(const library of ["assets/vendor/xlsx.full.min.js","assets/vendor/jspdf.umd.min.js","assets/vendor/html2canvas.min.js"]){
+ new vm.Script(fs.readFileSync(path.join(root,library),"utf8"),{filename:library});
+}
+assert.doesNotMatch(source,/https:\/\/(?:cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com)/i,"Runtime libraries and fonts must not require a CDN");
+assert.match(source,/@font-face[^}]*Noto Naskh Arabic/s,"Noto Naskh Arabic must be bundled locally");
+assert.match(source,/@font-face[^}]*Noto Sans Arabic/s,"Noto Sans Arabic must be bundled locally");
 assert.match(source,/document\.fonts\.load\(/,"PDF export must wait for the selected Arabic font");
 assert.match(source,/min-height:0/,"Card CSS must honor short user-selected heights");
 assert.doesNotMatch(source,/min-height:120px/,"The old hard minimum card height must be removed");
@@ -38,4 +60,4 @@ assert.equal(tooWide.widthFits,false,"Overflowing layouts must be detected");
 assert.ok(source.includes("const {s,pw,ph,margin,scale,perPage,widthFits,heightFits}=pageLayout()"),"Preview must use shared page geometry");
 assert.ok(source.includes("layout=pageLayout()"),"PDF export must use shared page geometry");
 ["localStorage.setItem","html2canvas(card","logoData","background-image:linear-gradient"].forEach(token=>assert.ok(source.includes(token),"Missing feature: "+token));
-console.log("Web smoke tests passed: RTL, Arabic fonts, short-card sizing, shared A4/Letter geometry, saved assets, PDF capture, JavaScript syntax, and www sync.");
+console.log("Web tests passed: RTL, offline local libraries/fonts, asset copying, Arabic font loading, short-card sizing, A4/Letter geometry, saved assets, PDF capture, JavaScript syntax.");
