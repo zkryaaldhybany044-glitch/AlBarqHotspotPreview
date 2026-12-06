@@ -129,8 +129,9 @@ function waitForImage(image){if(image.complete&&image.naturalWidth>0)return Prom
 async function waitForCardAssets(card){
  if(document.fonts){
   const face={tahoma:"Tahoma",arial:"Arial",naskh:'"Noto Naskh Arabic"',sans:'"Noto Sans Arabic"'}[$("fontFamily").value]||"Tahoma";
-  try{await document.fonts.load(settings().font+"px "+face);}catch(error){console.warn("تعذر تحميل الخط المختار؛ سيُستخدم الخط البديل.",error);}
+  const loaded=await document.fonts.load(settings().font+"px "+face);
   await document.fonts.ready;
+  if(face.includes("Noto")&&!loaded.length)throw new Error("تعذر تحميل ملف الخط العربي المحلي: "+face+". أعد تثبيت التطبيق أو اختر خطاً بديلاً.");
  }
  await Promise.all(Array.from(card.querySelectorAll("img")).map(waitForImage));
  if(bgData){const background=new Image();background.src=bgData;await waitForImage(background);}
@@ -141,7 +142,7 @@ $("logoUpload").onchange=async event=>{const file=event.target.files[0];if(!file
 $("template").onchange=()=>applyTemplate($("template").value);
 async function exportPDF(){
  if(!rows.length){alert("استورد ملفاً أولاً");return;}
- if(!window.jspdf||!window.html2canvas){alert("تعذر تحميل مكتبات PDF أو المعاينة. تحقق من الاتصال بالإنترنت.");return;}
+ if(!window.jspdf||!window.html2canvas){alert("تعذر تحميل مكتبات PDF المحلية. أعد تثبيت التطبيق أو تحقق من ملفات assets/vendor.");return;}
  const btn=$("exportBtn"),oldLabel=btn.textContent;btn.disabled=true;btn.textContent="جارٍ تجهيز PDF...";let host=null;
  try{
   const {jsPDF}=window.jspdf,layout=pageLayout(),{s,margin,perPage}=layout;
