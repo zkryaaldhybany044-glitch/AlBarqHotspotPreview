@@ -38,6 +38,9 @@ assert.doesNotMatch(source,/https:\/\/(?:cdn\.jsdelivr\.net|cdnjs\.cloudflare\.c
 assert.match(source,/@font-face[^}]*Noto Naskh Arabic/s,"Noto Naskh Arabic must be bundled locally");
 assert.match(source,/@font-face[^}]*Noto Sans Arabic/s,"Noto Sans Arabic must be bundled locally");
 assert.match(source,/document\.fonts\.load\(/,"PDF export must wait for the selected Arabic font");
+assert.match(source,/face\.includes\("Noto"\)&&!loaded\.length/,"PDF export must stop rather than silently substitute a missing bundled Arabic font");
+assert.match(source,/تعذر تحميل مكتبات PDF المحلية/,"Offline dependency errors must not incorrectly ask users to check internet connectivity");
+assert.doesNotMatch(source,/تحقق من الاتصال بالإنترنت/,"Bundled local libraries must not report a network requirement");
 assert.match(source,/min-height:0/,"Card CSS must honor short user-selected heights");
 assert.doesNotMatch(source,/min-height:120px/,"The old hard minimum card height must be removed");
 const layoutMatch=source.match(/function calculatePageLayout\(paper, s\)\{[\s\S]*?\n\}/);
