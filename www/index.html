@@ -49,8 +49,8 @@
 const $=id=>document.getElementById(id);let rows=[],headers=[],bgData=null,logoData=null,pendingFields=null,fields={user:null,pass:null,price:null,expiry:null};
 const defaults={user:["username","user","اسم المستخدم","المستخدم","login"],pass:["password","pass","كلمة المرور","الرقم السري"],price:["price","السعر","ثمن"],expiry:["expiry","validity","الصلاحية","المدة"]};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=await f.arrayBuffer(),wb=XLSX.read(data,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:""});headers=Object.keys(rows[0]||{});detect();renderMapping();$("fileStatus").textContent=f.name+' · '+rows.length+' سجل';render()}catch(err){alert("تعذر قراءة الملف: "+err.message)}};
-$("sampleBtn").onclick=()=>{rows=[{username:"A10452",password:"8392",price:"500",expiry:"30 يوم"},{username:"A10453",password:"2715",price:"500",expiry:"30 يوم"},{username:"A10454",password:"6108",price:"1000",expiry:"60 يوم"},{username:"A10455",password:"9451",price:"500",expiry:"30 يوم"},{username:"A10456",password:"3027",price:"500",expiry:"30 يوم"},{username:"A10457",password:"7741",price:"1000",expiry:"60 يوم"}];headers=Object.keys(rows[0]);detect();renderMapping();$("fileStatus").textContent="بيانات تجريبية · 6 سجلات";render()};
+$("fileInput").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(!window.XLSX)throw new Error("مكتبة قراءة Excel غير محمّلة. أعد تثبيت التطبيق.");const data=await f.arrayBuffer(),wb=XLSX.read(data,{type:"array"});if(!wb.SheetNames||!wb.SheetNames.length)throw new Error("الملف لا يحتوي على أوراق بيانات.");const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:""});headers=Object.keys(rows[0]||{});if(!rows.length||!headers.length)throw new Error("الورقة الأولى فارغة أو لا تحتوي على صف عناوين وبيانات.");detect();renderMapping();$("fileStatus").textContent=f.name+" · "+rows.length+" سجل";render();}catch(err){rows=[];headers=[];renderMapping();render();$("fileStatus").textContent="فشل الاستيراد: "+err.message;alert("تعذر استيراد الملف: "+err.message);}finally{e.target.value="";}};
+function loadSampleData(){rows=[{username:"A10452",password:"8392",price:"500",expiry:"30 يوم"},{username:"A10453",password:"2715",price:"500",expiry:"30 يوم"},{username:"A10454",password:"6108",price:"1000",expiry:"60 يوم"},{username:"A10455",password:"9451",price:"500",expiry:"30 يوم"},{username:"A10456",password:"3027",price:"500",expiry:"30 يوم"},{username:"A10457",password:"7741",price:"1000",expiry:"60 يوم"}];headers=Object.keys(rows[0]);detect();renderMapping();$("fileStatus").textContent="بيانات تجريبية · 6 سجلات";render();$("stats").textContent="تم تحميل 6 كروت تجريبية";} $("sampleBtn").addEventListener("click",loadSampleData);
 document.querySelectorAll("input,select").forEach(el=>{if(["fileInput","bgUpload","logoUpload"].includes(el.id))return;const evt=el.type==="checkbox"||el.tagName==="SELECT"?"change":"input";el.addEventListener(evt,()=>{if(el.id!=="template")$("template").value="custom";persistDesign();render();});});
 const DESIGN_KEY="albarq-card-printer-design-v2";
 const fontStacks={tahoma:"Tahoma, Arial, sans-serif",arial:"Arial, Tahoma, sans-serif",naskh:'"Noto Naskh Arabic", Tahoma, serif',sans:'"Noto Sans Arabic", Tahoma, sans-serif'};
@@ -142,6 +142,7 @@ $("logoUpload").onchange=async event=>{const file=event.target.files[0];if(!file
 $("template").onchange=()=>applyTemplate($("template").value);
 let exportCancelled=false;
 $("cancelExportBtn").onclick=()=>{exportCancelled=true;$("cancelExportBtn").disabled=true;$("cancelExportBtn").textContent="جارٍ الإلغاء...";};
+$("exportBtn").addEventListener("click",exportPDF); $("printBtn").addEventListener("click",()=>{if(!rows.length){alert("حمّل البيانات التجريبية أو استورد ملفاً أولاً");return;}window.print();});
 async function exportPDF(){
  if(!rows.length){alert("استورد ملفاً أولاً");return;}
  if(!window.jspdf||!window.html2canvas){alert("تعذر تحميل مكتبات PDF المحلية. أعد تثبيت التطبيق أو تحقق من ملفات assets/vendor.");return;}
@@ -169,7 +170,7 @@ async function exportPDF(){
  }catch(error){console.error(error);if(exportCancelled)alert("تم إلغاء تصدير PDF.");else alert("تعذر إنشاء PDF: "+error.message);}
  finally{if(host)host.remove();btn.disabled=false;btn.textContent=oldLabel;cancelBtn.hidden=true;cancelBtn.disabled=false;cancelBtn.textContent="إلغاء التصدير";exportCancelled=false;}
 }
-restoreDesign();
-render();
+window.addEventListener("error",event=>{const status=$("fileStatus");if(status)status.textContent="حدث خطأ في تشغيل التطبيق: "+(event.message||"خطأ JavaScript");});
+try{restoreDesign();render();}catch(error){console.error(error);$("fileStatus").textContent="تعذر تشغيل التطبيق: "+error.message;alert("تعذر تشغيل التطبيق: "+error.message);}
 
 </script></body></html>
