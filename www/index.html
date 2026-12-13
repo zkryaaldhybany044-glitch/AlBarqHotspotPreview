@@ -15,7 +15,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--accent);color:#06251f;font-weight:700}button.secondary{background:#26364e;color:var(--text)}.top{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.top h1{font-size:22px;margin:0}.top p{color:var(--muted);margin:6px 0 0;font-size:13px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.panel h2{font-size:16px;margin:0 0 14px}.group{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input[type=text],input[type=number],select{width:100%;background:#0b1525;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px}input[type=color]{width:100%;height:36px;border:0;background:transparent}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:9px 0}.upload{display:block;border:1px dashed #54718f;border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:13px}.upload input{display:block;width:100%;margin-top:8px}.stage{display:grid;gap:14px;align-content:start}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{font-size:13px;color:var(--muted)}.preview-wrap{background:#dce4ed;border-radius:14px;padding:22px;overflow:auto;min-height:560px}.sheet{background:white;color:#111;margin:auto;padding:18px;display:grid;gap:10px;align-content:start;box-shadow:0 8px 28px #0003;width:fit-content;min-width:min(100%,650px)}.card{position:relative;overflow:hidden;border:1px solid #334155;border-radius:8px;color:#142033;background:linear-gradient(135deg,#fff,#e8f3f4);padding:10px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;flex:0 0 auto;background-size:cover;background-position:center}.card:before{content:"";position:absolute;inset:0;background:var(--overlay,transparent);pointer-events:none}.card>*{position:relative}.brand{font-size:10px;opacity:.75}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}.logo{display:block;max-width:30%;max-height:40px;object-fit:contain}.code{font-size:19px;font-weight:800;letter-spacing:1px}.meta{display:flex;justify-content:space-between;gap:6px;font-size:10px}.empty{color:#64748b;text-align:center;padding:80px 20px}.mapping{display:grid;gap:7px}.hint{font-size:11px;color:var(--muted);line-height:1.7}.save-status{color:#8bdcc8}.warning{color:#ffc979}.hidden{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr}.top{padding:16px}.preview-wrap{padding:10px}}
 </style></head>
 <body>
-<header class="top"><div><h1>⚡ مطبعة كروت الشبكة</h1><p>استيراد البيانات · تصميم الكرت · معاينة مباشرة · تصدير PDF</p></div><button id="exportBtn">تصدير PDF</button></header>
+<header class="top"><div><h1>⚡ مطبعة كروت الشبكة</h1><p>استيراد البيانات · تصميم الكرت · معاينة مباشرة · تصدير PDF</p></div><button id="exportBtn" aria-live="polite">تصدير PDF</button> <button id="cancelExportBtn" class="secondary hidden" type="button">إلغاء التصدير</button></header>
 <main class="layout">
 <aside class="panel">
 <h2>مصدر البيانات</h2>
@@ -140,10 +140,13 @@ async function waitForCardAssets(card){
 $("bgUpload").onchange=async event=>{const file=event.target.files[0];if(!file)return;try{bgData=await imageToDataURL(file,false);persistDesign();render();}catch(error){alert("تعذر تحميل الخلفية: "+error.message);}event.target.value="";};
 $("logoUpload").onchange=async event=>{const file=event.target.files[0];if(!file)return;try{logoData=await imageToDataURL(file,true);persistDesign();render();}catch(error){alert("تعذر تحميل الشعار: "+error.message);}event.target.value="";};
 $("template").onchange=()=>applyTemplate($("template").value);
+let exportCancelled=false;
+$("cancelExportBtn").onclick=()=>{exportCancelled=true;$("cancelExportBtn").disabled=true;$("cancelExportBtn").textContent="جارٍ الإلغاء...";};
 async function exportPDF(){
  if(!rows.length){alert("استورد ملفاً أولاً");return;}
  if(!window.jspdf||!window.html2canvas){alert("تعذر تحميل مكتبات PDF المحلية. أعد تثبيت التطبيق أو تحقق من ملفات assets/vendor.");return;}
- const btn=$("exportBtn"),oldLabel=btn.textContent;btn.disabled=true;btn.textContent="جارٍ تجهيز PDF...";let host=null;
+ const btn=$("exportBtn"),cancelBtn=$("cancelExportBtn"),oldLabel=btn.textContent;let host=null;
+ exportCancelled=false;btn.disabled=true;btn.textContent="جارٍ تجهيز PDF...";cancelBtn.hidden=false;cancelBtn.disabled=false;cancelBtn.textContent="إلغاء التصدير";
  try{
   const {jsPDF}=window.jspdf,layout=pageLayout(),{s,margin,perPage}=layout;
   if(!layout.widthFits)throw new Error("عرض الكروت مع المسافات يتجاوز عرض الورقة. قلّل عدد الأعمدة أو عرض الكرت.");
@@ -152,16 +155,19 @@ async function exportPDF(){
   const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:$("paper").value,compress:true,putOnlyUsedFonts:true});
   pdf.setProperties({title:"مطبعة كروت الشبكة",subject:"بطاقات دخول الشبكة"});
   for(let i=0;i<rows.length;i++){
+   if(exportCancelled)throw new Error("تم إلغاء التصدير بناءً على طلبك.");
    if(i>0&&i%perPage===0)pdf.addPage();
    host.innerHTML=cardHTML(rows[i]);const card=host.firstElementChild;await waitForCardAssets(card);
+   if(exportCancelled)throw new Error("تم إلغاء التصدير بناءً على طلبك.");
    const canvas=await html2canvas(card,{scale:2.5,backgroundColor:null,useCORS:true,allowTaint:false,logging:false,imageTimeout:20000});
+   if(exportCancelled){canvas.width=1;canvas.height=1;throw new Error("تم إلغاء التصدير بناءً على طلبك.");}
    const pos=i%perPage,col=pos%s.cols,row=Math.floor(pos/s.cols);
    pdf.addImage(canvas.toDataURL("image/png"),"PNG",margin+col*(s.w+s.gap),margin+row*(s.h+s.gap),s.w,s.h,undefined,"FAST");
    canvas.width=1;canvas.height=1;btn.textContent="تجهيز PDF: "+(i+1)+" / "+rows.length;
   }
-  pdf.save("network-cards.pdf");
- }catch(error){console.error(error);alert("تعذر إنشاء PDF: "+error.message);}
- finally{if(host)host.remove();btn.disabled=false;btn.textContent=oldLabel;}
+  if(!exportCancelled)pdf.save("network-cards.pdf");
+ }catch(error){console.error(error);if(exportCancelled)alert("تم إلغاء تصدير PDF.");else alert("تعذر إنشاء PDF: "+error.message);}
+ finally{if(host)host.remove();btn.disabled=false;btn.textContent=oldLabel;cancelBtn.hidden=true;cancelBtn.disabled=false;cancelBtn.textContent="إلغاء التصدير";exportCancelled=false;}
 }
 restoreDesign();
 render();
