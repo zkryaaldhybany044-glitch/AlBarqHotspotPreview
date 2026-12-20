@@ -162,8 +162,8 @@ async function exportPDF(){
    if(exportCancelled)throw new Error("تم إلغاء التصدير بناءً على طلبك.");
    const canvas=await html2canvas(card,{scale:2.5,backgroundColor:null,useCORS:true,allowTaint:false,logging:false,imageTimeout:20000});
    if(exportCancelled){canvas.width=1;canvas.height=1;throw new Error("تم إلغاء التصدير بناءً على طلبك.");}
-   const pos=i%perPage,col=pos%s.cols,row=Math.floor(pos/s.cols);
-   pdf.addImage(canvas.toDataURL("image/png"),"PNG",margin+col*(s.w+s.gap),margin+row*(s.h+s.gap),s.w,s.h,undefined,"FAST");
+   const pos=i%perPage,col=pos%s.cols,row=Math.floor(pos/s.cols),visualCol=s.cols-1-col;
+   pdf.addImage(canvas.toDataURL("image/png"),"PNG",margin+visualCol*(s.w+s.gap),margin+row*(s.h+s.gap),s.w,s.h,undefined,"FAST");
    canvas.width=1;canvas.height=1;btn.textContent="تجهيز PDF: "+(i+1)+" / "+rows.length;
   }
   if(!exportCancelled)pdf.save("network-cards.pdf");
