@@ -62,6 +62,8 @@ const tooWide=calculatePageLayout("a4",{...standard,cols:3});
 assert.equal(tooWide.widthFits,false,"Overflowing layouts must be detected");
 assert.ok(source.includes("const {s,pw,ph,margin,scale,perPage,widthFits,heightFits}=pageLayout()"),"Preview must use shared page geometry");
 assert.ok(source.includes("layout=pageLayout()"),"PDF export must use shared page geometry");
+assert.match(source,/visualCol=s\.cols-1-col/,"PDF card columns must mirror RTL preview order");
+assert.match(source,/margin\+visualCol\*\(s\.w\+s\.gap\)/,"PDF x-position must use the mirrored RTL column");
 ["localStorage.setItem","html2canvas(card","logoData","background-image:linear-gradient"].forEach(token=>assert.ok(source.includes(token),"Missing feature: "+token));
 assert.match(source,/function loadSampleData\(\)/,"Sample data must be exposed through a dedicated loader");
 assert.match(source,/sampleBtn\)\.addEventListener\("click",loadSampleData\)/,"Sample data button must have an explicit click listener");
